@@ -2,7 +2,7 @@
 // site uses, so archetype distribution can be sanity-checked offline.
 //
 // Usage: npx tsx scripts/analyzeCsv.ts ["path/to/export.csv"]
-// Defaults to the CSV committed at the project root.
+// Defaults to the first CSV in the project root (git-ignored: exports hold answers).
 
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';

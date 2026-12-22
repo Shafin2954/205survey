@@ -39,3 +39,6 @@ next-env.d.ts
 
 # local Netlify folder
 .netlify
+
+# survey exports hold respondents' answers: never commit them
+*.csv

@@ -4,23 +4,23 @@ A Next.js gamified survey web application for the university demography research
 
 ---
 
+**Live:** https://money-personality-survey.netlify.app
+
+![Two of the 18 result cards](docs/cards.webp)
+
 ## 🎯 Features
 
-1. **Tally.so Survey Integration**:
-   - Seamlessly embeds the 78-question research questionnaire using Next.js Script and dynamic height.
-   - Listens for `Tally.FormSubmitted` postMessage events to seamlessly transition respondents to their personality card.
-2. **Behavioral Personality Scoring Engine (`lib/scoring.ts`)**:
-   - **Budgeting Discipline Scale**: Computes mean of straight items ($Q45-Q53$) and reverse item ($Q54$).
-   - **Impulse Buying Scale**: Computes mean of straight online impulse items ($Q59-Q64$).
-   - **$Q57$ Gate**: Automatically detects non-online shoppers (`Q57 = "Never"`) and routes to **The Untouchable**.
-   - **Missing Data Safe**: Checks item count thresholds ($\ge 6$ budgeting, $\ge 4$ impulse), routing incomplete respondents to **The Enigma**.
-   - **12+ Hidden Types**: Contradiction types (Delusional CFO, Humble Menace, Theorist) and Lifestyle types (Family Pillar, Hustler, Bank of Friends, Window Shopper, Cart Monk, Payday Phenomenon, Copycat, Cash Purist, Survivor, Cash Hoarder, Son of King).
-   - **Stackable Badges**: Family's Safety Net 🛡️, Low-Key Secret Shopper 🤫, EMI Enthusiast 💳.
-3. **1080×1080 High-Resolution Social Card Generator (`components/ResultCardCanvas.tsx`)**:
-   - Client-side Canvas generator combining character illustrations, dual English & Bengali typography, accent glow gradients, badges, and study attribution.
-   - 1-click **Download PNG**, **Copy Image to Clipboard**, and **Native Web Share / WhatsApp Share**.
-4. **Interactive Simulator (`components/SimulatorModal.tsx`)**:
-   - Full testing sandbox to test all 19 archetypes and all badge combinations in real-time.
+1. **Survey**: embeds the 40-item [Tally](https://tally.so) form. When it is submitted, the visitor goes to their result card.
+2. **Scoring (`lib/scoring.ts`)**:
+   - Averages the budgeting and online impulse-buying items.
+   - People who never shop online get **The Untouchable**; people who skip too many items get **The Enigma**.
+   - The other 16 types each earn points from the answers, and the highest score wins. If none reaches its minimum, budgeting and impulse scores decide between four base types.
+   - Badges: Family's Safety Net 🛡️, Low-Key Secret Shopper 🤫, EMI Enthusiast 💳.
+3. **Result card (`components/ResultCardCanvas.tsx`)**: drawn in the browser in English and Bangla, with download, copy and share buttons.
+
+Answers stay in the browser tab and Tally; the site has no database. Result cards are for fun and are not research findings.
+
+Preview any card with `/result?type=hustler` (ids are in `lib/archetypes.ts`), or a sample result with `/result?demo=1`.
 
 ---
 
@@ -51,6 +51,20 @@ Create a `.env.local` file:
 ```env
 NEXT_PUBLIC_TALLY_FORM_ID=your_tally_form_id_here
 ```
+
+---
+
+## 🧪 Checks and analysis
+
+```bash
+npm test
+npm run typecheck
+npm run analyze-csv path/to/tally-export.csv
+```
+
+`analyze-csv` runs a Tally export through the same scoring. Exports hold people's answers, so `.csv` files are git-ignored: keep them out of the repo.
+
+`imgs/` holds the original artwork; `public/characters/` holds the compressed copies the site serves.
 
 ---
 
